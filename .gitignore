@@ -16,3 +16,4 @@ instance/
 .venv/
 venv/
 .ruff_cache/
+/B_3_restoran.pdf
