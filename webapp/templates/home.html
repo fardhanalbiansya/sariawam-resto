@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="shell">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <div class="eyebrow light"><span class="spark">✦</span> SELAMAT DATANG</div>
+      <h1 id="hero-title">Rasa rumahan,<br><em>siap dinikmati.</em></h1>
+      <p>Jelajahi hidangan Sariawam dan ambil nomor antrean untuk dilayani di kasir.</p>
+      <a class="button cream" href="#menu">Jelajahi menu <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="hero-art" aria-hidden="true"><img src="{{ url_for('static', filename='hero-bowl.svg') }}" alt="" width="560" height="360"></div>
+  </section>
+  <section class="queue-panel" id="antrean" aria-labelledby="queue-title" data-queue-url="{{ url_for('queue_api') }}">
+    <div class="queue-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4V6Z"/><path d="M14 8v2m0 4v2"/></svg></div>
+    <div class="queue-heading"><span class="eyebrow">LAYANAN</span><h2 id="queue-title">Antrean kasir</h2></div>
+    <div class="queue-stat"><span>Terdepan</span><strong data-first>{{ ('#%03d'|format(queue.first)) if queue.first else '—' }}</strong></div>
+    <div class="queue-stat"><span>Menunggu</span><strong><b data-count>{{ queue.count }}</b> <small>pelanggan</small></strong></div>
+    <a class="button outline" href="{{ url_for('ticket') }}">Ambil nomor <span aria-hidden="true">→</span></a>
+  </section>
+  <section class="menu-section" id="menu" aria-labelledby="menu-title">
+    <div class="section-title"><div><div class="eyebrow"><span class="line"></span> KATALOG SARIAWAM</div><h2 id="menu-title">Daftar menu</h2></div><span class="result-count">{{ total }} hidangan</span></div>
+    <form class="filters" method="get" action="{{ url_for('home') }}#menu" role="search">
+      <label class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span class="sr-only">Cari hidangan</span><input type="search" name="q" value="{{ query }}" placeholder="Cari nama hidangan..."></label>
+      <label class="sort-box"><span class="sr-only">Urutkan menu</span><select name="sort" aria-label="Urutkan menu"><option value="variety" {% if sort == 'variety' %}selected{% endif %}>Pilihan beragam</option><option value="default" {% if sort == 'default' %}selected{% endif %}>Urutan awal</option><option value="price_asc" {% if sort == 'price_asc' %}selected{% endif %}>Harga terendah</option><option value="price_desc" {% if sort == 'price_desc' %}selected{% endif %}>Harga tertinggi</option><option value="name" {% if sort == 'name' %}selected{% endif %}>Nama A–Z</option></select></label>
+      <input type="hidden" name="category" value="{{ category }}">
+      <button class="button search-submit" type="submit">Cari</button>
+    </form>
+    <div class="categories" aria-label="Kategori menu">
+      <a class="chip {% if not category %}selected{% endif %}" {% if not category %}aria-current="true"{% endif %} href="{{ url_for('home', q=query, sort=sort) }}#menu">Semua</a>
+      {% for cat in categories %}<a class="chip {% if category == cat %}selected{% endif %}" {% if category == cat %}aria-current="true"{% endif %} href="{{ url_for('home', category=cat, q=query, sort=sort) }}#menu">{{ cat }}</a>{% endfor %}
+    </div>
+    {% if items %}<div class="menu-grid">
+      {% for item in items %}{% set style = item.category|food_style %}
+      <article class="food-card">
+        <div class="food-art {{ style }}" aria-hidden="true"><span class="art-ring"></span><svg viewBox="0 0 200 132"><use href="{{ url_for('static', filename='food.svg') }}#{{ style }}"></use></svg></div>
+        <div class="food-copy"><div class="category-label">{{ item.category }}</div><h3>{{ item.name }}</h3><div class="food-meta"><strong>{{ item.price|rupiah }}</strong><span class="stock {% if not item.stock %}sold{% endif %}">{% if item.stock %}{{ item.stock }} tersedia{% else %}Habis{% endif %}</span></div></div>
+      </article>{% endfor %}
+    </div>{% else %}<div class="empty"><h3>Hidangan tidak ditemukan</h3><p>Coba kata pencarian atau kategori lain.</p><a class="button outline" href="{{ url_for('home') }}#menu">Reset pencarian</a></div>{% endif %}
+    {% if pages > 1 %}<nav class="pagination" aria-label="Halaman menu">{% if page > 1 %}<a href="{{ page_url(page-1) }}">← Sebelumnya</a>{% endif %}<span>Halaman {{ page }} dari {{ pages }}</span>{% if page < pages %}<a href="{{ page_url(page+1) }}">Berikutnya →</a>{% endif %}</nav>{% endif %}
+  </section>
+</div>
+{% endblock %}

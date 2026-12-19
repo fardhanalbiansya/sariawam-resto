@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ef">
+  <title>{% block title %}Sariawam Resto{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}">
+  <script defer src="{{ url_for('static', filename='site.js') }}"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Lewati ke konten</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="{{ url_for('home') }}" aria-label="Sariawam Resto, beranda">
+        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M7 20h26c-1 8-6 13-13 13S8 28 7 20Z" fill="currentColor"/><path d="M12 35h16M13 15c-3-4 4-5 2-10m6 10c-3-4 4-6 2-11m5 11c-2-3 3-4 2-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <span>Sariawam<span class="brand-dot">.</span><small>RESTO</small></span>
+      </a>
+      <nav aria-label="Navigasi utama">
+        <a href="{{ url_for('home') }}#menu">Menu</a>
+        <a href="{{ url_for('home') }}#antrean">Antrean</a>
+      </nav>
+      <a class="button header-cta" href="{{ url_for('ticket') }}"><span aria-hidden="true">＋</span> Ambil antrean</a>
+    </div>
+  </header>
+  <main id="content">{% block content %}{% endblock %}</main>
+  <footer class="site-footer"><div class="shell footer-inner"><strong>Sariawam<span class="brand-dot">.</span> Resto</strong><span>Hidangan hangat, pelayanan tertata.</span></div></footer>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Ambil antrean · Sariawam Resto{% endblock %}
+{% block content %}<div class="shell narrow"><a class="back" href="{{ url_for('home') }}#antrean">← Kembali ke antrean</a><section class="form-card"><div class="eyebrow"><span class="line"></span> LAYANAN</div><h1>Ambil nomor antrean</h1><p>Isi nama dan pilih jenis layanan. Kasir akan memanggil sesuai urutan.</p>
+{% if error %}<div class="notice" role="alert">{{ error }}</div>{% endif %}
+<form method="post" action="{{ url_for('ticket') }}"><label for="customer">Nama pelanggan</label><input id="customer" name="customer" required maxlength="80" autocomplete="given-name" value="{{ customer }}" placeholder="Masukkan nama">
+<fieldset><legend>Jenis layanan</legend><div class="choices">{% for option in ['Dine-in', 'Takeaway'] %}<label class="choice"><input type="radio" name="service_type" value="{{ option }}" {% if service_type == option %}checked{% endif %} required><span>{{ option }}</span></label>{% endfor %}</div></fieldset>
+<button class="button" type="submit">Buat nomor antrean <span aria-hidden="true">→</span></button></form></section></div>{% endblock %}

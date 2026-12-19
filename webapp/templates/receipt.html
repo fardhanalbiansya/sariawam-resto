@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}Nomor antrean · Sariawam Resto{% endblock %}
+{% block content %}<div class="shell narrow"><section class="form-card receipt"><div class="eyebrow"><span class="line"></span> ANTREAN BERHASIL</div><h1>Nomor Anda</h1><div class="ticket-number">#{{ '%03d'|format(number) }}</div><p>Simpan nomor ini dan tunggu panggilan dari kasir.</p><a class="button" href="{{ url_for('home') }}#antrean">Lihat status antrean →</a></section></div>{% endblock %}

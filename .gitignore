@@ -1,0 +1,18 @@
+# Mengabaikan file cache Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Mengabaikan file sistem operasi (opsional tapi disarankan)
+.DS_Store
+Thumbs.db
+
+# Local database and environment files
+instance/
+*.sqlite3
+*.sqlite3-*
+.env
+.venv/
+venv/
+.ruff_cache/
